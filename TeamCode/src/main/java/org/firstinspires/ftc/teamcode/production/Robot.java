@@ -51,7 +51,7 @@ public class Robot implements Runnable{
         this.allianceColor = allianceColor;
 
         aprilTag = new AprilTag (opMode);
-        chassis = new Chassis (opMode, aprilTag);
+        chassis = new Chassis (opMode, new MecanumDrive(hardwareMap, new Pose2d(0, 0, 0)));
 
         //TODO reverse intake to correct directions (not in this file tho)
         if (useReal) {
@@ -150,134 +150,11 @@ public class Robot implements Runnable{
         }
     }
 
-    public void autoResetMotor(long timeMS){
-        chassis.moveRobot(0,0,0);
-        try {
-            Thread.sleep(timeMS);
-        } catch (InterruptedException e) {
-            //throw new RuntimeException(e);
-        }
 
-    }
 
     double strafeMultiplier = 1;
     double turnMultiplier = 1;
 
-
-
-    public void rollout() {
-
-        this.chassis.moveRobot(1, 0,0);
-        autoSleep(300);
-        this.chassis.moveRobot(0, 0,0);
-        autoSleep(200);
-        this.chassis.moveRobot(0,-1 * strafeMultiplier,0);
-        autoSleep(500);
-    }
-
-    public void autoFarLaunch() {
-
-        //Defaults to blue alliance values
-
-        //TODO Tune these values
-
-        // Start Launcher
-
-        ((LauncherImpl)launcher).autoFarLaunch = true;
-
-        // Detect april tag & drive to it
-
-        runChassis = true;
-
-        aprilTag.autoAprilTagDetect = true;
-        autoSleep(5000);
-        aprilTag.autoAprilTagDetect = false;
-
-        autoResetMotor(500);
-
-        //launch
-
-        ((TransferSystemImpl)transferSystem).autoGateOpen = AutoGateState.AUTO_GATE_OPEN;
-        autoSleep(350);
-        ((TransferSystemImpl)transferSystem).autoGateOpen = AutoGateState.AUTO_GATE_CLOSE;
-        autoSleep(3000);
-
-        for (int i = 0; i < 4; i++) {
-            // Code to be executed in each loop iteration
-            ((TransferSystemImpl)transferSystem).autoGateOpen = AutoGateState.AUTO_GATE_OPEN;
-            autoSleep(300);
-            ((TransferSystemImpl)transferSystem).autoGateOpen = AutoGateState.AUTO_GATE_CLOSE;
-            autoSleep(3000);
-        }
-
-        ((TransferSystemImpl)transferSystem).autoGateOpen = AutoGateState.AUTO_GATE_OPEN;
-        autoSleep(4000);
-
-
-        ((LauncherImpl)launcher).autoFarLaunch = false;
-
-        // Possibly move back to start and/or out of the way
-
-        runChassis = false;
-
-//        this.chassis.moveRobot(-0.5,0,0);
-//        autoSleep(250);
-//        autoResetMotor(500);
-
-        autoResetMotor(500);
-        this.chassis.moveRobot(0,-1 * strafeMultiplier,0);
-        autoSleep(1500);
-
-        runChassis = true;
-    }
-
-    public void autoCloseLaunch() {
-        
-        //TODO Tune these values
-        //TODO Make opMode that used this method
-
-        runChassis = false;
-        
-        //Slightly move away from the goal
-        this.chassis.moveRobot(0.5, 0,0);
-        autoSleep(200);
-        autoResetMotor(500);
-
-        // Start Launcher
-        ((LauncherImpl)launcher).autoCloseLaunch = true;
-
-        autoSleep(3000);
-
-        //Launch 5x
-        for (int i = 0; i < 5; i++) {
-            // Code to be executed in each loop iteration
-            ((TransferSystemImpl)transferSystem).autoGateOpen = AutoGateState.AUTO_GATE_OPEN;
-            autoSleep(300);
-            ((TransferSystemImpl)transferSystem).autoGateOpen = AutoGateState.AUTO_GATE_CLOSE;
-            autoSleep(3000);
-        }
-
-
-        ((LauncherImpl)launcher).autoCloseLaunch = false;
-
-
-
-        runChassis = false;
-
-        autoResetMotor(500);
-
-        this.chassis.moveRobot(0.75, 0,0);
-        autoSleep(250);
-        autoResetMotor(500);
-
-        this.chassis.moveRobot(0, -1 * strafeMultiplier,0);
-        autoSleep(500);
-
-        autoResetMotor(500);
-
-        runChassis = true;
-
-    }
 
     @Override
     public void run() {

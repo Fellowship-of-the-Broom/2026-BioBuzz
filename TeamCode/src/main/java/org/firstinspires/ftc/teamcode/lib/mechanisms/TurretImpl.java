@@ -43,8 +43,8 @@ public class TurretImpl implements Turret {
         //math.atan outputs in radians
 
         double encoderTicks = turretEncoder.getCurrentPosition();
-        double encoderDegrees = encoderTicks / TICKS_PER_DEGREE;
-        double error = desiredTurretHeading - encoderDegrees;
+        double turretDegrees = encoderTicks / TICKS_PER_DEGREE;
+        double error = desiredTurretHeading - turretDegrees;
 
         if (error > 5){
             turretServo.setPower(-1);
