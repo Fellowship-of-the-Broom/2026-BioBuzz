@@ -23,6 +23,8 @@ import org.firstinspires.ftc.teamcode.lib.mechanisms.Launcher;
 import org.firstinspires.ftc.teamcode.lib.mechanisms.LauncherImpl;
 import org.firstinspires.ftc.teamcode.lib.mechanisms.TransferSystem;
 import org.firstinspires.ftc.teamcode.lib.mechanisms.TransferSystemImpl;
+import org.firstinspires.ftc.teamcode.lib.mechanisms.Turret;
+import org.firstinspires.ftc.teamcode.lib.mechanisms.TurretImpl;
 //import org.firstinspires.ftc.teamcode.roadrunner.drive.SampleMecanumDrive;
 
 public class Robot implements Runnable{
@@ -32,15 +34,16 @@ public class Robot implements Runnable{
 
     private final AprilTag aprilTag;
     private final HardwareMap hardwareMap;
+    private final Turret turret;
     private final Telemetry telemetry;
-    private final Launcher launcher;
-    private final Intake intake;
-    private final TransferSystem transferSystem;
+    //private final Launcher launcher;
+    //private final Intake intake;
+    //private final TransferSystem transferSystem;
     private final AllianceColor allianceColor;
     private final PinpointLocalizer localizer;
     private boolean runChassis = true;
     public static MecanumDrive.Params PARAMS = new MecanumDrive.Params();
-    private Pose2d pose;
+    private Pose2d pose = new Pose2d(0, 0, 0);
 
 
 
@@ -55,24 +58,25 @@ public class Robot implements Runnable{
 
         //TODO reverse intake to correct directions (not in this file tho)
         if (useReal) {
-            intake = new IntakeImpl(opMode);
-            launcher = new LauncherImpl(opMode, aprilTag);
-            transferSystem = new TransferSystemImpl(opMode);
+            //intake = new IntakeImpl(opMode);
+            //launcher = new LauncherImpl(opMode, aprilTag);
+            //transferSystem = new TransferSystemImpl(opMode);
         }
         else {
-            intake = new FakeIntakeImpl();
-            launcher = new FakeLauncherImpl();
-            transferSystem = new FakeTransferSystemImpl();
+            //intake = new FakeIntakeImpl();
+            //launcher = new FakeLauncherImpl();
+            //transferSystem = new FakeTransferSystemImpl();
         }
 
         localizer = new PinpointLocalizer(hardwareMap, PARAMS.inPerTick, pose);
+        turret = new TurretImpl(opMode, localizer);
 
 
 
     }
     public void init(AllianceColor allianceColor){
         chassis.init();
-        aprilTag.init(allianceColor);
+        //aprilTag.init(allianceColor);
 
     }
 
@@ -111,8 +115,12 @@ public class Robot implements Runnable{
                 chassis.run();
             }
 
+            turret.run();
+
             //launcher.run();
             //transferSystem.run();
+
+
 
 
             try {

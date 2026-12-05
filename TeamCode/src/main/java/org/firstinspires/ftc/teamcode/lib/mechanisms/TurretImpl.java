@@ -15,43 +15,75 @@ public class TurretImpl implements Turret {
     private final HardwareMap hardwareMap;
     private PinpointLocalizer pinpointLocalizer;
     //TODO Measure constants
-    private final double CELL1_X = 2;
-    private final double CELL1_Y = 2;
+    
+    //encoderTicks: 1668
+    //Turret error: 5.5847
+    //desired turret heading: 60.1843
+    //x in: -5.5807
+    //y in: -28.588
+    //heading: -5.454
 
-    private final double CELL2_X = 3;
-    private final double CELL2_Y = 2;
-    private final double TICKS_PER_DEGREE = 2;
+    private CRServo turretServo;
+    private DcMotorEx turretEncoder;
+
+    private double startingTicks;
+    private final double CELL1_X = 50;
+    private final double CELL1_Y = 50;
+
+    private final double CELL2_X = 70;
+    private final double CELL2_Y = 50;
+
+    //https://docs.google.com/spreadsheets/d/1qeHnEyl2j9IfKC_JEqknQ4I9Vb4VnuOKanPlHKPBrFQ/edit?usp=sharing
+    private final double TICKS_PER_DEGREE = 30.5487963;
 
     //TODO Add more fields because there are two turrets
     public TurretImpl(LinearOpMode opMode, PinpointLocalizer pinpointLocalizer) {
         this.hardwareMap = opMode.hardwareMap;
         this.telemetry = opMode.telemetry;
         this.pinpointLocalizer = pinpointLocalizer;
+
+        turretServo = hardwareMap.get(CRServo.class, "turretServo");
+        turretEncoder = hardwareMap.get(DcMotorEx.class, "motor3");
+
+    }
+
+    public void init(){
+        startingTicks = turretEncoder.getCurrentPosition();
     }
 
     @Override //hack into the mainframe
     public void run() {
+        pinpointLocalizer.update();
+
         Pose2d robotPosition = pinpointLocalizer.getPose();
         double robotX = robotPosition.position.x;
-        double robotY = robotPosition.position.y;
+        double robotY = -robotPosition.position.y;
         double robotHeading = Math.toDegrees(robotPosition.heading.toDouble());
 
         CRServo turretServo = hardwareMap.get(CRServo.class, "turretServo");
-        DcMotorEx turretEncoder = hardwareMap.get(DcMotorEx.class, "turretEncoder");
+        DcMotorEx turretEncoder = hardwareMap.get(DcMotorEx.class, "motor3");
 
         double desiredTurretHeading = Math.toDegrees(Math.atan2(CELL1_Y - robotY, CELL1_X - robotX)) - robotHeading;
         //math.atan outputs in radians
 
         double encoderTicks = turretEncoder.getCurrentPosition();
-        double turretDegrees = encoderTicks / TICKS_PER_DEGREE;
+        double turretDegrees = (encoderTicks - startingTicks) / TICKS_PER_DEGREE;
         double error = desiredTurretHeading - turretDegrees;
+        telemetry.addData("encoder Ticks: ", encoderTicks);
+        telemetry.addData("turret error: ", error);
+        telemetry.addData("desired heading: ", desiredTurretHeading);
+//        telemetry.addData("robot x: ", robotX);
+//        telemetry.addData("robot y: ", robotY);
+//        telemetry.addData("desired heading: ", desiredTurretHeading);
 
-        if (error > 5){
-            turretServo.setPower(-1);
-        }
 
-        if (error < -5){
-            turretServo.setPower(1);
+
+        if (error > 10){
+            turretServo.setPower(-0.1);
+        } else if (error < -10){
+            turretServo.setPower(0.1);
+        } else{
+            turretServo.setPower(0);
         }
 
     }
