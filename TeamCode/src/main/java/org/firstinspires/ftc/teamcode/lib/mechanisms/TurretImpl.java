@@ -15,7 +15,6 @@ public class TurretImpl implements Turret {
     private final HardwareMap hardwareMap;
     private PinpointLocalizer pinpointLocalizer;
     //TODO Measure constants
-    
     //encoderTicks: 1668
     //Turret error: 5.5847
     //desired turret heading: 60.1843
@@ -48,6 +47,7 @@ public class TurretImpl implements Turret {
     }
 
     public void init(){
+        pinpointLocalizer.update();
         startingTicks = turretEncoder.getCurrentPosition();
     }
 
@@ -63,28 +63,32 @@ public class TurretImpl implements Turret {
         CRServo turretServo = hardwareMap.get(CRServo.class, "turretServo");
         DcMotorEx turretEncoder = hardwareMap.get(DcMotorEx.class, "motor3");
 
-        double desiredTurretHeading = Math.toDegrees(Math.atan2(CELL1_Y - robotY, CELL1_X - robotX)) - robotHeading;
+        double desiredTurretHeading = Math.toDegrees(Math.atan2(CELL1_Y - robotY, CELL1_X - robotX)) + robotHeading;
         //math.atan outputs in radians
 
         double encoderTicks = turretEncoder.getCurrentPosition();
         double turretDegrees = (encoderTicks - startingTicks) / TICKS_PER_DEGREE;
         double error = desiredTurretHeading - turretDegrees;
         telemetry.addData("encoder Ticks: ", encoderTicks);
-        telemetry.addData("turret error: ", error);
+        telemetry.addData("turret heading: ", turretDegrees);
+        telemetry.addData("starting ticks: ", startingTicks);
         telemetry.addData("desired heading: ", desiredTurretHeading);
-//        telemetry.addData("robot x: ", robotX);
-//        telemetry.addData("robot y: ", robotY);
-//        telemetry.addData("desired heading: ", desiredTurretHeading);
+        telemetry.addData("turret error: ", error);
+        telemetry.addData("robot x: ", robotX);
+        telemetry.addData("robot y: ", robotY);
+        telemetry.addData("robot heading: ", robotHeading);
 
 
 
-        if (error > 10){
-            turretServo.setPower(-0.1);
-        } else if (error < -10){
-            turretServo.setPower(0.1);
+        double power = -Math.max(0.2, Math.min(error/180, 1));
+
+        if ((error > 1) || (error < -1)){
+            turretServo.setPower(power);
         } else{
             turretServo.setPower(0);
         }
 
+        telemetry.addData("power: ", power);
     }
 }
+
