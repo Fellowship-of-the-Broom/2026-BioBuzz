@@ -80,9 +80,13 @@ public class TurretImpl implements Turret {
 
 
 
-        double power = -Math.max(0.2, Math.min(error/180, 1));
+        double power = -Math.max(0.1, Math.min(Math.abs(error/180), 1));
+        
+        if(error < 0) {
+            power = -power;
+        }
 
-        if ((error > 1) || (error < -1)){
+        if ((error > 2) || (error < -2)){
             turretServo.setPower(power);
         } else{
             turretServo.setPower(0);
