@@ -60,6 +60,7 @@ public class TurretImpl implements Turret {
         double robotY = -robotPosition.position.y;
         double robotHeading = Math.toDegrees(robotPosition.heading.toDouble());
 
+
         CRServo turretServo = hardwareMap.get(CRServo.class, "turretServo");
         DcMotorEx turretEncoder = hardwareMap.get(DcMotorEx.class, "motor3");
 
@@ -88,12 +89,11 @@ public class TurretImpl implements Turret {
 
         power = -Math.copySign(power, error);
 
-//        if ((Math.abs(error) > DEADZONE)){
-//            turretServo.setPower(power);
-//        } else{
-//            turretServo.setPower(0);
-//        }
-        turretServo.setPower(0.5);
+        if ((Math.abs(error) > DEADZONE)){
+            turretServo.setPower(power);
+        } else{
+            turretServo.setPower(0);
+        }
 
         telemetry.addData("power: ", power);
     }
