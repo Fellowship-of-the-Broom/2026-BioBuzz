@@ -79,18 +79,21 @@ public class TurretImpl implements Turret {
         telemetry.addData("robot heading: ", robotHeading);
 
 
+        final double KP = 0.005;
+        final double MIN_POWER = 0.03;
+        final double MAX_POWER = 1;
+        final double DEADZONE = 2;
 
-        double power = -Math.max(0.1, Math.min(Math.abs(error/180), 1));
-        
-        if(error < 0) {
-            power = -power;
-        }
+        double power = Math.max(MIN_POWER, Math.min(Math.abs(error) * KP, MAX_POWER));
 
-        if ((error > 2) || (error < -2)){
-            turretServo.setPower(power);
-        } else{
-            turretServo.setPower(0);
-        }
+        power = -Math.copySign(power, error);
+
+//        if ((Math.abs(error) > DEADZONE)){
+//            turretServo.setPower(power);
+//        } else{
+//            turretServo.setPower(0);
+//        }
+        turretServo.setPower(0.5);
 
         telemetry.addData("power: ", power);
     }
