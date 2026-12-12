@@ -32,6 +32,9 @@ public class TurretImpl implements Turret {
     private final double CELL2_X = 70;
     private final double CELL2_Y = 50;
 
+    double desiredCellX = CELL1_X;
+    double desiredCellY = CELL1_Y;
+
     //https://docs.google.com/spreadsheets/d/1qeHnEyl2j9IfKC_JEqknQ4I9Vb4VnuOKanPlHKPBrFQ/edit?usp=sharing
     private final double TICKS_PER_DEGREE = 30.5487963;
 
@@ -60,11 +63,30 @@ public class TurretImpl implements Turret {
         double robotY = -robotPosition.position.y;
         double robotHeading = Math.toDegrees(robotPosition.heading.toDouble());
 
+        double cell1Distance = (
+                Math.sqrt(
+                        Math.pow(robotX - CELL1_X, 2) - Math.pow(robotY - CELL1_Y, 2)
+                )
+        );
+
+        double cell2Distance = (
+                Math.sqrt(
+                        Math.pow(robotX - CELL2_X, 2) - Math.pow(robotY - CELL2_Y, 2)
+                )
+        );
+
+        if(cell1Distance < cell2Distance){
+            desiredCellX = CELL1_X;
+            desiredCellY = CELL1_Y;
+        }else if(cell2Distance < cell1Distance){
+            desiredCellX = CELL2_X;
+            desiredCellY = CELL2_Y;
+        }
 
         CRServo turretServo = hardwareMap.get(CRServo.class, "turretServo");
         DcMotorEx turretEncoder = hardwareMap.get(DcMotorEx.class, "motor3");
 
-        double desiredTurretHeading = Math.toDegrees(Math.atan2(CELL1_Y - robotY, CELL1_X - robotX)) + robotHeading;
+        double desiredTurretHeading = Math.toDegrees(Math.atan2(desiredCellY - robotY, desiredCellX - robotX)) - robotHeading;
         //math.atan outputs in radians
 
         double encoderTicks = turretEncoder.getCurrentPosition();
@@ -80,7 +102,7 @@ public class TurretImpl implements Turret {
         telemetry.addData("robot heading: ", robotHeading);
 
 
-        final double KP = 0.005;
+        final double KP = 0.05;
         final double MIN_POWER = 0.03;
         final double MAX_POWER = 1;
         final double DEADZONE = 2;
@@ -89,11 +111,13 @@ public class TurretImpl implements Turret {
 
         power = -Math.copySign(power, error);
 
-        if ((Math.abs(error) > DEADZONE)){
-            turretServo.setPower(power);
-        } else{
-            turretServo.setPower(0);
-        }
+//        if ((Math.abs(error) > DEADZONE)){
+//            turretServo.setPower(power);
+//        } else{
+//            turretServo.setPower(0);
+//        }
+//
+        turretServo.setPower(0.5);
 
         telemetry.addData("power: ", power);
     }
