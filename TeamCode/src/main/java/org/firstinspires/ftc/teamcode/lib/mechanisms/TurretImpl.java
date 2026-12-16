@@ -65,13 +65,13 @@ public class TurretImpl implements Turret {
 
         double cell1Distance = (
                 Math.sqrt(
-                        Math.pow(robotX - CELL1_X, 2) - Math.pow(robotY - CELL1_Y, 2)
+                        Math.pow(robotX - CELL1_X, 2) + Math.pow(robotY - CELL1_Y, 2)
                 )
         );
 
         double cell2Distance = (
                 Math.sqrt(
-                        Math.pow(robotX - CELL2_X, 2) - Math.pow(robotY - CELL2_Y, 2)
+                        Math.pow(robotX - CELL2_X, 2) + Math.pow(robotY - CELL2_Y, 2)
                 )
         );
 
@@ -96,8 +96,6 @@ public class TurretImpl implements Turret {
         telemetry.addData("turret heading: ", turretDegrees);
         telemetry.addData("starting ticks: ", startingTicks);
         telemetry.addData("desired heading: ", desiredTurretHeading);
-        telemetry.addData("desired cell x: ", desiredCellX);
-        telemetry.addData("desired cell y: ", desiredCellY);
         telemetry.addData("turret error: ", error);
         telemetry.addData("robot x: ", robotX);
         telemetry.addData("robot y: ", robotY);
