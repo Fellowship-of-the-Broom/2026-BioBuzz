@@ -96,6 +96,7 @@ public class TurretImpl implements Turret {
         telemetry.addData("turret heading: ", turretDegrees);
         telemetry.addData("starting ticks: ", startingTicks);
         telemetry.addData("desired heading: ", desiredTurretHeading);
+        telemetry.addData("UN-ADJUSTED FOR ROBOT HEADING desired heading: ", Math.toDegrees(Math.atan2(desiredCellY - robotY, desiredCellX - robotX)));
         telemetry.addData("turret error: ", error);
         telemetry.addData("robot x: ", robotX);
         telemetry.addData("robot y: ", robotY);
