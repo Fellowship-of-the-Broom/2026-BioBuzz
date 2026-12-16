@@ -96,14 +96,16 @@ public class TurretImpl implements Turret {
         telemetry.addData("turret heading: ", turretDegrees);
         telemetry.addData("starting ticks: ", startingTicks);
         telemetry.addData("desired heading: ", desiredTurretHeading);
+        telemetry.addData("desired cell x: ", desiredCellX);
+        telemetry.addData("desired cell y: ", desiredCellY);
         telemetry.addData("turret error: ", error);
         telemetry.addData("robot x: ", robotX);
         telemetry.addData("robot y: ", robotY);
         telemetry.addData("robot heading: ", robotHeading);
 
 
-        final double KP = 0.05;
-        final double MIN_POWER = 0.03;
+        final double KP = 0.005;
+        final double MIN_POWER = 0.015;
         final double MAX_POWER = 1;
         final double DEADZONE = 2;
 
@@ -111,13 +113,11 @@ public class TurretImpl implements Turret {
 
         power = -Math.copySign(power, error);
 
-//        if ((Math.abs(error) > DEADZONE)){
-//            turretServo.setPower(power);
-//        } else{
-//            turretServo.setPower(0);
-//        }
-//
-        turretServo.setPower(0.5);
+        if ((Math.abs(error) > DEADZONE)){
+            turretServo.setPower(power);
+        } else{
+            turretServo.setPower(0);
+        }
 
         telemetry.addData("power: ", power);
     }
