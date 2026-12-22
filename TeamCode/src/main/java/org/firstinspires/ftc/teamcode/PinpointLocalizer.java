@@ -10,14 +10,19 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
+import org.firstinspires.ftc.teamcode.production.RoadRunnerConfig;
+import org.firstinspires.ftc.teamcode.production.SoftwareBotRRConfig;
 
 import java.util.Objects;
 
 @Config
 public final class PinpointLocalizer implements Localizer {
     public static class Params {
-        public double parYTicks = -3430.951322958547; // y position of the parallel encoder (in tick units)
-        public double perpXTicks = -3724.2068916947633; // x position of the perpendicular encoder (in tick units)
+
+        private RoadRunnerConfig roadRunnerConfig = new SoftwareBotRRConfig();
+
+        public double parYTicks = roadRunnerConfig.getParYTicks(); // y position of the parallel encoder (in tick units)
+        public double perpXTicks = roadRunnerConfig.getPerpXTicks(); // x position of the perpendicular encoder (in tick units)
     }
 
     public static Params PARAMS = new Params();
