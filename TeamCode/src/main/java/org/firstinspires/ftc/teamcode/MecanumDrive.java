@@ -45,6 +45,8 @@ import org.firstinspires.ftc.teamcode.messages.DriveCommandMessage;
 import org.firstinspires.ftc.teamcode.messages.MecanumCommandMessage;
 import org.firstinspires.ftc.teamcode.messages.MecanumLocalizerInputsMessage;
 import org.firstinspires.ftc.teamcode.messages.PoseMessage;
+import org.firstinspires.ftc.teamcode.production.RoadRunnerConfig;
+import org.firstinspires.ftc.teamcode.production.SoftwareBotRRConfig;
 
 import java.lang.Math;
 import java.util.Arrays;
@@ -64,14 +66,15 @@ public final class MecanumDrive {
 
         // drive model parameters
         //
-        public double inPerTick = 0.00200803212;
-        public double lateralInPerTick = 0.001673093977288535;
-        public double trackWidthTicks = 7337.658736689008;
+        private RoadRunnerConfig roadRunnerConfig = new SoftwareBotRRConfig();
+        public double inPerTick = roadRunnerConfig.getInPerTick();
+        public double lateralInPerTick = roadRunnerConfig.getLateralInPerTick();
+        public double trackWidthTicks = roadRunnerConfig.getTrackWidthTicks();
 
         // feedforward parameters (in tick units)
-        public double kS = 1.0573411319568997;
-        public double kV = 0.0003480840401829807;
-        public double kA = 0.000001;
+        public double kS = roadRunnerConfig.getkS();
+        public double kV = roadRunnerConfig.getkV();
+        public double kA = roadRunnerConfig.getkA();
 
         // path profile parameters (in inches)
         public double maxWheelVel = 50;
