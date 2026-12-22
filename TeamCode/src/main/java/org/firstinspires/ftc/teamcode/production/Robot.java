@@ -76,6 +76,7 @@ public class Robot implements Runnable{
     }
     public void init(AllianceColor allianceColor){
         chassis.init();
+        turret.init();
         //aprilTag.init(allianceColor);
 
     }

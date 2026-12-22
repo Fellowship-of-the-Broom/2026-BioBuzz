@@ -49,6 +49,7 @@ public class TurretImpl implements Turret {
 
     }
 
+    @Override
     public void init(){
         pinpointLocalizer.update();
         startingTicks = turretEncoder.getCurrentPosition();
@@ -86,7 +87,7 @@ public class TurretImpl implements Turret {
         CRServo turretServo = hardwareMap.get(CRServo.class, "turretServo");
         DcMotorEx turretEncoder = hardwareMap.get(DcMotorEx.class, "motor3");
 
-        double desiredTurretHeading = Math.toDegrees(Math.atan2(desiredCellY - robotY, desiredCellX - robotX)) - robotHeading;
+        double desiredTurretHeading = Math.toDegrees(Math.atan2(desiredCellY - robotY, desiredCellX - robotX)) + robotHeading;
         //math.atan outputs in radians
 
         double encoderTicks = turretEncoder.getCurrentPosition();
