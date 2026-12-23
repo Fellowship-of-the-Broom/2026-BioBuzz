@@ -1,6 +1,6 @@
-package org.firstinspires.ftc.teamcode.production;
+package org.firstinspires.ftc.teamcode.production.config;
 
-public class SoftwareBotRRConfig implements RoadRunnerConfig {
+public class RegularBotRRConfig implements RoadRunnerConfig {
     private double parYTicks = -3430.951322958547; // y position of the parallel encoder (in tick units)
     private double perpXTicks = -3724.2068916947633; // x position of the perpendicular encoder (in tick units)
     private double inPerTick = 0.00200803212;
@@ -12,7 +12,7 @@ public class SoftwareBotRRConfig implements RoadRunnerConfig {
     private double kV = 0.0003480840401829807;
     private double kA = 0.000001;
 
-    public SoftwareBotRRConfig() {
+    public RegularBotRRConfig() {
     }
 
     @Override

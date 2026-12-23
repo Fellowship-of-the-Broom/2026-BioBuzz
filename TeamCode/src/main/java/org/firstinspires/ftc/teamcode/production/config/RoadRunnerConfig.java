@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.production;
+package org.firstinspires.ftc.teamcode.production.config;
 
 public interface RoadRunnerConfig {
     double getParYTicks();

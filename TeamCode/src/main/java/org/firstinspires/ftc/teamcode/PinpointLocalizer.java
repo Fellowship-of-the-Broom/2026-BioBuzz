@@ -10,8 +10,9 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
-import org.firstinspires.ftc.teamcode.production.RoadRunnerConfig;
-import org.firstinspires.ftc.teamcode.production.SoftwareBotRRConfig;
+import org.firstinspires.ftc.teamcode.production.config.RoadRunnerConfig;
+import org.firstinspires.ftc.teamcode.production.config.RoadRunnerConfigFactory;
+import org.firstinspires.ftc.teamcode.production.config.SoftwareBotRRConfig;
 
 import java.util.Objects;
 
@@ -19,7 +20,7 @@ import java.util.Objects;
 public final class PinpointLocalizer implements Localizer {
     public static class Params {
 
-        private RoadRunnerConfig roadRunnerConfig = new SoftwareBotRRConfig();
+        private RoadRunnerConfig roadRunnerConfig = RoadRunnerConfigFactory.getConfig();
 
         public double parYTicks = roadRunnerConfig.getParYTicks(); // y position of the parallel encoder (in tick units)
         public double perpXTicks = roadRunnerConfig.getPerpXTicks(); // x position of the perpendicular encoder (in tick units)
