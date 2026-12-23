@@ -45,8 +45,9 @@ import org.firstinspires.ftc.teamcode.messages.DriveCommandMessage;
 import org.firstinspires.ftc.teamcode.messages.MecanumCommandMessage;
 import org.firstinspires.ftc.teamcode.messages.MecanumLocalizerInputsMessage;
 import org.firstinspires.ftc.teamcode.messages.PoseMessage;
-import org.firstinspires.ftc.teamcode.production.RoadRunnerConfig;
-import org.firstinspires.ftc.teamcode.production.SoftwareBotRRConfig;
+import org.firstinspires.ftc.teamcode.production.config.RoadRunnerConfig;
+import org.firstinspires.ftc.teamcode.production.config.RoadRunnerConfigFactory;
+import org.firstinspires.ftc.teamcode.production.config.SoftwareBotRRConfig;
 
 import java.lang.Math;
 import java.util.Arrays;
@@ -66,7 +67,7 @@ public final class MecanumDrive {
 
         // drive model parameters
         //
-        private RoadRunnerConfig roadRunnerConfig = new SoftwareBotRRConfig();
+        private RoadRunnerConfig roadRunnerConfig = RoadRunnerConfigFactory.getConfig();
         public double inPerTick = roadRunnerConfig.getInPerTick();
         public double lateralInPerTick = roadRunnerConfig.getLateralInPerTick();
         public double trackWidthTicks = roadRunnerConfig.getTrackWidthTicks();

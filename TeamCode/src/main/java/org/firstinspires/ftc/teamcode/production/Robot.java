@@ -5,6 +5,7 @@ import com.acmerobotics.roadrunner.Pose2d;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.util.Device;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -75,6 +76,8 @@ public class Robot implements Runnable{
 
     }
     public void init(AllianceColor allianceColor){
+        telemetry.addData("serialNumber", Device.getSerialNumberOrUnknown());
+
         chassis.init();
         turret.init();
         //aprilTag.init(allianceColor);
