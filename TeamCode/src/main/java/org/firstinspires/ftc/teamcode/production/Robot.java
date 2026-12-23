@@ -73,7 +73,6 @@ public class Robot implements Runnable{
         chassis.init();
         turret.init();
         //aprilTag.init(allianceColor);
-
     }
 
     public void start(){
@@ -84,13 +83,6 @@ public class Robot implements Runnable{
 
 //        SampleMecanumDrive drive = new SampleMecanumDrive(hardwareMap, telemetry);
 
-
-        GoBildaPinpointDriver pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
-
-        pinpoint.resetPosAndIMU();
-
-
-
         int i = 0;
 
 
@@ -98,6 +90,10 @@ public class Robot implements Runnable{
             strafeMultiplier = -1;
             turnMultiplier = -1;
         }
+
+        GoBildaPinpointDriver pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
+
+        pinpoint.resetPosAndIMU();
 
         while (this.opMode.opModeIsActive()){
 
@@ -163,12 +159,11 @@ public class Robot implements Runnable{
         Pose2d beginPose = new Pose2d(0, 0, 0);
         Actions.runBlocking(
                 mecanumDrive.actionBuilder(beginPose)
-                        .splineTo(new Vector2d(30, 30), Math.PI / 2)
-                        .splineTo(new Vector2d(0, 60), Math.PI)
+                        .splineTo(new Vector2d(20, -60), 0)
                         .build());
+
+        autoSleep(60000);
     }
-
-
     @Override
     public void run() {
         try{

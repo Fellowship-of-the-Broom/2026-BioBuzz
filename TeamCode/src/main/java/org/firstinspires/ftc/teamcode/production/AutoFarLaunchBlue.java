@@ -20,6 +20,7 @@ public class AutoFarLaunchBlue extends LinearOpMode
 
         Thread opModeLoop = new Thread(robot);
 
+        //robot.run()
         opModeLoop.start();
         robot.splineTest();
     }
