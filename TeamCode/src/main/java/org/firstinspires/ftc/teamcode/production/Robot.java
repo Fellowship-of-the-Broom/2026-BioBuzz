@@ -2,10 +2,11 @@ package org.firstinspires.ftc.teamcode.production;
 
 //import com.acmerobotics.roadrunner.geometry.Pose2d;
 import com.acmerobotics.roadrunner.Pose2d;
+import com.acmerobotics.roadrunner.Vector2d;
+import com.acmerobotics.roadrunner.ftc.Actions;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.util.Device;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -13,17 +14,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.MecanumDrive;
 import org.firstinspires.ftc.teamcode.PinpointLocalizer;
 import org.firstinspires.ftc.teamcode.lib.mechanisms.AprilTag;
-import org.firstinspires.ftc.teamcode.lib.mechanisms.AutoGateState;
 import org.firstinspires.ftc.teamcode.lib.mechanisms.Chassis;
-import org.firstinspires.ftc.teamcode.lib.mechanisms.FakeIntakeImpl;
-import org.firstinspires.ftc.teamcode.lib.mechanisms.FakeLauncherImpl;
-import org.firstinspires.ftc.teamcode.lib.mechanisms.FakeTransferSystemImpl;
-import org.firstinspires.ftc.teamcode.lib.mechanisms.Intake;
-import org.firstinspires.ftc.teamcode.lib.mechanisms.IntakeImpl;
-import org.firstinspires.ftc.teamcode.lib.mechanisms.Launcher;
-import org.firstinspires.ftc.teamcode.lib.mechanisms.LauncherImpl;
-import org.firstinspires.ftc.teamcode.lib.mechanisms.TransferSystem;
-import org.firstinspires.ftc.teamcode.lib.mechanisms.TransferSystemImpl;
 import org.firstinspires.ftc.teamcode.lib.mechanisms.Turret;
 import org.firstinspires.ftc.teamcode.lib.mechanisms.TurretImpl;
 //import org.firstinspires.ftc.teamcode.roadrunner.drive.SampleMecanumDrive;
@@ -42,6 +33,7 @@ public class Robot implements Runnable{
     //private final TransferSystem transferSystem;
     private final AllianceColor allianceColor;
     private final PinpointLocalizer localizer;
+    private final MecanumDrive mecanumDrive;
     private boolean runChassis = true;
     public static MecanumDrive.Params PARAMS = new MecanumDrive.Params();
     private Pose2d pose = new Pose2d(0, 0, 0);
@@ -55,9 +47,11 @@ public class Robot implements Runnable{
         this.allianceColor = allianceColor;
 
         aprilTag = new AprilTag (opMode);
-        chassis = new Chassis (opMode, new MecanumDrive(hardwareMap, new Pose2d(0, 0, 0)));
+        this.mecanumDrive = new MecanumDrive(hardwareMap, new Pose2d(0, 0, 0));
 
-        //TODO reverse intake to correct directions (not in this file tho)
+        //TODO Variable starting positions here
+        chassis = new Chassis (opMode, mecanumDrive);
+
         if (useReal) {
             //intake = new IntakeImpl(opMode);
             //launcher = new LauncherImpl(opMode, aprilTag);
@@ -76,8 +70,6 @@ public class Robot implements Runnable{
 
     }
     public void init(AllianceColor allianceColor){
-        telemetry.addData("serialNumber", Device.getSerialNumberOrUnknown());
-
         chassis.init();
         turret.init();
         //aprilTag.init(allianceColor);
@@ -111,7 +103,7 @@ public class Robot implements Runnable{
 
 //            drive.update();
 
-     //       Pose2d pose = drive.getPoseEstimate();
+            //       Pose2d pose = drive.getPoseEstimate();
 
             //intake.run();
 
@@ -137,9 +129,9 @@ public class Robot implements Runnable{
 
             pinpoint.update();
 
-        //    telemetry.addData("pinpoint x ticks", pose.getX());
-        //    telemetry.addData("pinpoint y ticks", pose.getY());
-        //    telemetry.addData("pinpoint heading (deg)", Math.toDegrees(pose.getHeading()));
+            //    telemetry.addData("pinpoint x ticks", pose.getX());
+            //    telemetry.addData("pinpoint y ticks", pose.getY());
+            //    telemetry.addData("pinpoint heading (deg)", Math.toDegrees(pose.getHeading()));
 //            telemetry.addData("x cm", (pose.getX()/1.9894));
 //            telemetry.addData("y cm", (pose.getY()/1.9894));
 
@@ -166,6 +158,15 @@ public class Robot implements Runnable{
 
     double strafeMultiplier = 1;
     double turnMultiplier = 1;
+
+    public void splineTest(){
+        Pose2d beginPose = new Pose2d(0, 0, 0);
+        Actions.runBlocking(
+                mecanumDrive.actionBuilder(beginPose)
+                        .splineTo(new Vector2d(30, 30), Math.PI / 2)
+                        .splineTo(new Vector2d(0, 60), Math.PI)
+                        .build());
+    }
 
 
     @Override
