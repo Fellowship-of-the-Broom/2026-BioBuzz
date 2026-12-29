@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.teamcode.Localizer;
 import org.firstinspires.ftc.teamcode.MecanumDrive;
 import org.firstinspires.ftc.teamcode.PinpointLocalizer;
 import org.firstinspires.ftc.teamcode.lib.mechanisms.AprilTag;
@@ -31,7 +32,7 @@ public class Robot implements Runnable{
     //private final Launcher launcher;
     //private final Intake intake;
     //private final TransferSystem transferSystem;
-    private final PinpointLocalizer localizer;
+    private final Localizer localizer;
     private final MecanumDrive mecanumDrive;
     private final Pose2d beginPose;
     private boolean runChassis = true;
@@ -40,13 +41,15 @@ public class Robot implements Runnable{
 
 
 
-    public Robot(LinearOpMode opMode, boolean useReal, Pose2d beginPose){
+    public Robot(LinearOpMode opMode, boolean useReal, Pose2d beginPose, boolean runChassis){
+
         this.hardwareMap = opMode.hardwareMap;
         this.telemetry = opMode.telemetry;
         this.opMode = opMode;
         aprilTag = new AprilTag (opMode);
         this.mecanumDrive = new MecanumDrive(hardwareMap, beginPose);
         this.beginPose = beginPose;
+        this.runChassis = runChassis;
 
         //TODO Variable starting positions here
         chassis = new Chassis (opMode, mecanumDrive);
@@ -62,7 +65,7 @@ public class Robot implements Runnable{
             //transferSystem = new FakeTransferSystemImpl();
         }
 
-        localizer = new PinpointLocalizer(hardwareMap, PARAMS.inPerTick, beginPose);
+        localizer = mecanumDrive.localizer;
         turret = new TurretImpl(opMode, localizer);
 
 
@@ -124,8 +127,10 @@ public class Robot implements Runnable{
 //            telemetry.addData("x cm", (pose.getX()/1.9894));
 //            telemetry.addData("y cm", (pose.getY()/1.9894));
 
-            telemetry.addData("x in", pinpoint.getPosX(DistanceUnit.INCH));
-            telemetry.addData("y in", pinpoint.getPosY(DistanceUnit.INCH));
+            telemetry.addData("x in", localizer.getPose().position.x);
+            telemetry.addData("y in", localizer.getPose().position.y);
+            telemetry.addData("x ticks", pinpoint.getEncoderX());
+            telemetry.addData("y ticks", pinpoint.getEncoderY());
             telemetry.addData("heading (deg)", pinpoint.getHeading(AngleUnit.DEGREES));
             telemetry.addData("i:", i);
             telemetry.update();
@@ -173,12 +178,12 @@ public class Robot implements Runnable{
 
     public void test(){
         //Drive to launch spot
-        Actions.runBlocking(
-                mecanumDrive.actionBuilder(beginPose)
-                        .splineTo(new Vector2d(20, -50), 0)
-                        .build());
+//        Actions.runBlocking(
+//                mecanumDrive.actionBuilder(beginPose)
+//                        .splineTo(new Vector2d(20, -50), 0)
+//                        .build());
 
-        autoSleep(60000);
+        autoSleep(360000);
     }
 
     @Override

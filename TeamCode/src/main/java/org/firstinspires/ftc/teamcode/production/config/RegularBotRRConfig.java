@@ -3,7 +3,9 @@ package org.firstinspires.ftc.teamcode.production.config;
 public class RegularBotRRConfig implements RoadRunnerConfig {
     private double parYTicks = -3430.951322958547; // y position of the parallel encoder (in tick units)
     private double perpXTicks = -3724.2068916947633; // x position of the perpendicular encoder (in tick units)
-    private double inPerTick = 0.00200803212;
+
+    //private double inPerTick = 0.00200803212;
+    private double inPerTick = 0.00150602409;
     private double lateralInPerTick = 0.001673093977288535;
     private double trackWidthTicks = 7337.658736689008;
 

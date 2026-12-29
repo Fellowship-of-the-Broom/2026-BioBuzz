@@ -87,7 +87,7 @@ public class TeleopPosA extends LinearOpMode
         double robotLength = 17.75;
         double robotWidth = 17.75;
         Robot robot = new Robot(this, true,
-                new Pose2d((0 + robotLength / 2), (-22.75 - robotLength / 2), 0));
+                new Pose2d((0 + robotLength / 2), (-22.75 - robotLength / 2), 0), true);
         robot.init(AllianceColor.BLUE_ALLIANCE);
         waitForStart();
         robot.start();

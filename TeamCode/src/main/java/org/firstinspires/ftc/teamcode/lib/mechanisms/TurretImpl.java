@@ -7,13 +7,12 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.PinpointLocalizer;
-import org.firstinspires.ftc.teamcode.production.AllianceColor;
+import org.firstinspires.ftc.teamcode.Localizer;
 
 public class TurretImpl implements Turret {
     private final Telemetry telemetry;
     private final HardwareMap hardwareMap;
-    private PinpointLocalizer pinpointLocalizer;
+    private Localizer localizer;
     //TODO Measure constants
     //encoderTicks: 1668
     //Turret error: 5.5847
@@ -39,10 +38,10 @@ public class TurretImpl implements Turret {
     private final double TICKS_PER_DEGREE = 30.5487963;
 
     //TODO Add more fields because there are two turrets
-    public TurretImpl(LinearOpMode opMode, PinpointLocalizer pinpointLocalizer) {
+    public TurretImpl(LinearOpMode opMode, Localizer Localizer) {
         this.hardwareMap = opMode.hardwareMap;
         this.telemetry = opMode.telemetry;
-        this.pinpointLocalizer = pinpointLocalizer;
+        this.localizer = Localizer;
 
         turretServo = hardwareMap.get(CRServo.class, "turretServo");
         turretEncoder = hardwareMap.get(DcMotorEx.class, "motor3");
@@ -51,15 +50,15 @@ public class TurretImpl implements Turret {
 
     @Override
     public void init(){
-        pinpointLocalizer.update();
+        localizer.update();
         startingTicks = turretEncoder.getCurrentPosition();
     }
 
     @Override //hack into the mainframe
     public void run() {
-        pinpointLocalizer.update();
+        localizer.update();
 
-        Pose2d robotPosition = pinpointLocalizer.getPose();
+        Pose2d robotPosition = localizer.getPose();
         double robotX = robotPosition.position.x;
         double robotY = -robotPosition.position.y;
         double robotHeading = Math.toDegrees(robotPosition.heading.toDouble());
