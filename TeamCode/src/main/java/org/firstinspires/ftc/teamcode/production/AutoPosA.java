@@ -1,10 +1,11 @@
 package org.firstinspires.ftc.teamcode.production;
 
+import com.acmerobotics.roadrunner.Pose2d;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-@Autonomous(name="BLUE AprilTag Far Launch", group = "Concept")
-public class AutoFarLaunchBlue extends LinearOpMode
+@Autonomous(name="Auto Position A", group = "Concept")
+public class AutoPosA extends LinearOpMode
 {
     // Adjust these numbers to suit your robot.
 
@@ -14,7 +15,8 @@ public class AutoFarLaunchBlue extends LinearOpMode
     //Place the robot at x y etc...
 
     @Override public void runOpMode() {
-        Robot robot = new Robot(this, true, AllianceColor.BLUE_ALLIANCE);
+        Robot robot = new Robot(this, true,
+                new Pose2d((0 + 17.75 / 2), (-22.75 - 17.75 / 2), 0));
         robot.init(AllianceColor.BLUE_ALLIANCE);
         waitForStart();
 
@@ -22,7 +24,7 @@ public class AutoFarLaunchBlue extends LinearOpMode
 
         //robot.run()
         opModeLoop.start();
-        robot.splineTest();
+        robot.test();
     }
 
 

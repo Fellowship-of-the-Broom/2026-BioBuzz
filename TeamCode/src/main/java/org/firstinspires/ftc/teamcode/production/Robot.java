@@ -31,23 +31,22 @@ public class Robot implements Runnable{
     //private final Launcher launcher;
     //private final Intake intake;
     //private final TransferSystem transferSystem;
-    private final AllianceColor allianceColor;
     private final PinpointLocalizer localizer;
     private final MecanumDrive mecanumDrive;
+    private final Pose2d beginPose;
     private boolean runChassis = true;
     public static MecanumDrive.Params PARAMS = new MecanumDrive.Params();
     private Pose2d pose = new Pose2d(0, 0, 0);
 
 
 
-    public Robot(LinearOpMode opMode, boolean useReal, AllianceColor allianceColor){
+    public Robot(LinearOpMode opMode, boolean useReal, Pose2d beginPose){
         this.hardwareMap = opMode.hardwareMap;
         this.telemetry = opMode.telemetry;
         this.opMode = opMode;
-        this.allianceColor = allianceColor;
-
         aprilTag = new AprilTag (opMode);
-        this.mecanumDrive = new MecanumDrive(hardwareMap, new Pose2d(0, 0, 0));
+        this.mecanumDrive = new MecanumDrive(hardwareMap, beginPose);
+        this.beginPose = beginPose;
 
         //TODO Variable starting positions here
         chassis = new Chassis (opMode, mecanumDrive);
@@ -63,7 +62,7 @@ public class Robot implements Runnable{
             //transferSystem = new FakeTransferSystemImpl();
         }
 
-        localizer = new PinpointLocalizer(hardwareMap, PARAMS.inPerTick, pose);
+        localizer = new PinpointLocalizer(hardwareMap, PARAMS.inPerTick, beginPose);
         turret = new TurretImpl(opMode, localizer);
 
 
@@ -84,12 +83,6 @@ public class Robot implements Runnable{
 //        SampleMecanumDrive drive = new SampleMecanumDrive(hardwareMap, telemetry);
 
         int i = 0;
-
-
-        if (allianceColor == AllianceColor.RED_ALLIANCE){
-            strafeMultiplier = -1;
-            turnMultiplier = -1;
-        }
 
         GoBildaPinpointDriver pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
 
@@ -150,20 +143,44 @@ public class Robot implements Runnable{
         }
     }
 
-
-
     double strafeMultiplier = 1;
     double turnMultiplier = 1;
 
     public void splineTest(){
-        Pose2d beginPose = new Pose2d(0, 0, 0);
+        Actions.runBlocking(
+                mecanumDrive.actionBuilder(beginPose)
+                        .splineTo(new Vector2d(20, -50), 0)
+                        .build());
+        autoSleep(60000);
+    }
+
+    public void tipHive() {
+        //go to cell
+        Actions.runBlocking(
+                mecanumDrive.actionBuilder(beginPose)
+                        .splineTo(new Vector2d(20, -50), 0)
+                        .build());
+
+        //launch pollen
+        autoSleep(5000);
+
+        //
         Actions.runBlocking(
                 mecanumDrive.actionBuilder(beginPose)
                         .splineTo(new Vector2d(20, -60), 0)
                         .build());
+    }
+
+    public void test(){
+        //Drive to launch spot
+        Actions.runBlocking(
+                mecanumDrive.actionBuilder(beginPose)
+                        .splineTo(new Vector2d(20, -50), 0)
+                        .build());
 
         autoSleep(60000);
     }
+
     @Override
     public void run() {
         try{

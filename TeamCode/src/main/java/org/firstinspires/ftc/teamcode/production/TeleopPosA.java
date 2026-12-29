@@ -29,6 +29,7 @@
 
 package org.firstinspires.ftc.teamcode.production;
 
+import com.acmerobotics.roadrunner.Pose2d;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -73,8 +74,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
  *
  */
 
-@TeleOp(name="RedTeleOp", group = "Concept")
-public class AllianceRedTeleop extends LinearOpMode
+@TeleOp(name="TeleOp Position A", group = "Concept")
+public class TeleopPosA extends LinearOpMode
 {
     // Adjust these numbers to suit your robot.
 
@@ -83,12 +84,14 @@ public class AllianceRedTeleop extends LinearOpMode
   // Used to hold the data for a detected AprilTag
 
     @Override public void runOpMode() {
-        Robot robot = new Robot(this, true, AllianceColor.RED_ALLIANCE);
-        robot.init(AllianceColor.RED_ALLIANCE);
+        double robotLength = 17.75;
+        double robotWidth = 17.75;
+        Robot robot = new Robot(this, true,
+                new Pose2d((0 + robotLength / 2), (-22.75 - robotLength / 2), 0));
+        robot.init(AllianceColor.BLUE_ALLIANCE);
         waitForStart();
         robot.start();
     }
-
 
     /**
      * Initialize the AprilTag processor.
