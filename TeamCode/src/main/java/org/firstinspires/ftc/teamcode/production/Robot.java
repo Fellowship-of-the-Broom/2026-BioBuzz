@@ -127,8 +127,13 @@ public class Robot implements Runnable{
 //            telemetry.addData("x cm", (pose.getX()/1.9894));
 //            telemetry.addData("y cm", (pose.getY()/1.9894));
 
-            telemetry.addData("x in", localizer.getPose().position.x);
-            telemetry.addData("y in", localizer.getPose().position.y);
+            telemetry.addData("World X", localizer.getPose().position.x);
+            telemetry.addData("World Y", localizer.getPose().position.y);
+            telemetry.addData("Pinpoint X",
+                pinpoint.getPosX(DistanceUnit.INCH));
+            telemetry.addData("Pinpoint Y",
+                    pinpoint.getPosY(DistanceUnit.INCH));
+
             telemetry.addData("x ticks", pinpoint.getEncoderX());
             telemetry.addData("y ticks", pinpoint.getEncoderY());
             telemetry.addData("heading (deg)", pinpoint.getHeading(AngleUnit.DEGREES));
@@ -178,10 +183,10 @@ public class Robot implements Runnable{
 
     public void test(){
         //Drive to launch spot
-//        Actions.runBlocking(
-//                mecanumDrive.actionBuilder(beginPose)
-//                        .splineTo(new Vector2d(20, -50), 0)
-//                        .build());
+        Actions.runBlocking(
+                mecanumDrive.actionBuilder(beginPose)
+                        .splineTo(new Vector2d(8.875, -51.6), 0)
+                        .build());
 
         autoSleep(360000);
     }
