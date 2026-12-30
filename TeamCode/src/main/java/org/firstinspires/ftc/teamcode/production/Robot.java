@@ -16,6 +16,9 @@ import org.firstinspires.ftc.teamcode.MecanumDrive;
 import org.firstinspires.ftc.teamcode.PinpointLocalizer;
 import org.firstinspires.ftc.teamcode.lib.mechanisms.AprilTag;
 import org.firstinspires.ftc.teamcode.lib.mechanisms.Chassis;
+import org.firstinspires.ftc.teamcode.lib.mechanisms.FakeIntakeImpl;
+import org.firstinspires.ftc.teamcode.lib.mechanisms.Intake;
+import org.firstinspires.ftc.teamcode.lib.mechanisms.IntakeImpl;
 import org.firstinspires.ftc.teamcode.lib.mechanisms.Turret;
 import org.firstinspires.ftc.teamcode.lib.mechanisms.TurretImpl;
 //import org.firstinspires.ftc.teamcode.roadrunner.drive.SampleMecanumDrive;
@@ -30,7 +33,7 @@ public class Robot implements Runnable{
     private final Turret turret;
     private final Telemetry telemetry;
     //private final Launcher launcher;
-    //private final Intake intake;
+    private final IntakeImpl intake;
     //private final TransferSystem transferSystem;
     private final Localizer localizer;
     private final MecanumDrive mecanumDrive;
@@ -53,9 +56,9 @@ public class Robot implements Runnable{
 
         //TODO Variable starting positions here
         chassis = new Chassis (opMode, mecanumDrive);
+        intake = new IntakeImpl(opMode, telemetry);
 
         if (useReal) {
-            //intake = new IntakeImpl(opMode);
             //launcher = new LauncherImpl(opMode, aprilTag);
             //transferSystem = new TransferSystemImpl(opMode);
         }
@@ -97,7 +100,7 @@ public class Robot implements Runnable{
 
             //       Pose2d pose = drive.getPoseEstimate();
 
-            //intake.run();
+            intake.run();
 
             if(runChassis){
                 chassis.run();
@@ -127,18 +130,18 @@ public class Robot implements Runnable{
 //            telemetry.addData("x cm", (pose.getX()/1.9894));
 //            telemetry.addData("y cm", (pose.getY()/1.9894));
 
-            telemetry.addData("World X", localizer.getPose().position.x);
-            telemetry.addData("World Y", localizer.getPose().position.y);
-            telemetry.addData("Pinpoint X",
-                pinpoint.getPosX(DistanceUnit.INCH));
-            telemetry.addData("Pinpoint Y",
-                    pinpoint.getPosY(DistanceUnit.INCH));
+//            telemetry.addData("World X", localizer.getPose().position.x);
+//            telemetry.addData("World Y", localizer.getPose().position.y);
+//            telemetry.addData("Pinpoint X",
+//                pinpoint.getPosX(DistanceUnit.INCH));
+//            telemetry.addData("Pinpoint Y",
+//                    pinpoint.getPosY(DistanceUnit.INCH));
 
-            telemetry.addData("x ticks", pinpoint.getEncoderX());
-            telemetry.addData("y ticks", pinpoint.getEncoderY());
-            telemetry.addData("heading (deg)", pinpoint.getHeading(AngleUnit.DEGREES));
-            telemetry.addData("i:", i);
-            telemetry.update();
+//            telemetry.addData("x ticks", pinpoint.getEncoderX());
+//            telemetry.addData("y ticks", pinpoint.getEncoderY());
+//            telemetry.addData("heading (deg)", pinpoint.getHeading(AngleUnit.DEGREES));
+//            telemetry.addData("i:", i);
+//            telemetry.update();
         }
 
 
@@ -203,6 +206,10 @@ public class Robot implements Runnable{
                         // go up
                         .splineToLinearHeading(new Pose2d(120, -24, Math.toRadians(180)), 0)
                         .waitSeconds(1)
+                        .build());
+
+        Actions.runBlocking(
+                mecanumDrive.actionBuilder(localizer.getPose())
                         // go to launch at second cell
                         .splineToLinearHeading(new Pose2d(120, -60, Math.toRadians(180)), -90)
                         .build());

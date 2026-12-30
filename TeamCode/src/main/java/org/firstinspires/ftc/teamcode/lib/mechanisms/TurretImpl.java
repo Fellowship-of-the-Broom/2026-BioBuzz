@@ -92,15 +92,15 @@ public class TurretImpl implements Turret {
         double encoderTicks = turretEncoder.getCurrentPosition();
         double turretDegrees = (encoderTicks - startingTicks) / TICKS_PER_DEGREE;
         double error = desiredTurretHeading - turretDegrees;
-        telemetry.addData("encoder Ticks: ", encoderTicks);
-        telemetry.addData("turret heading: ", turretDegrees);
-        telemetry.addData("starting ticks: ", startingTicks);
-        telemetry.addData("desired heading: ", desiredTurretHeading);
-        telemetry.addData("UN-ADJUSTED FOR ROBOT HEADING desired heading: ", Math.toDegrees(Math.atan2(desiredCellY - robotY, desiredCellX - robotX)));
-        telemetry.addData("turret error: ", error);
-        telemetry.addData("robot x: ", robotX);
-        telemetry.addData("robot y: ", robotY);
-        telemetry.addData("robot heading: ", robotHeading);
+//        telemetry.addData("encoder Ticks: ", encoderTicks);
+//        telemetry.addData("turret heading: ", turretDegrees);
+//        telemetry.addData("starting ticks: ", startingTicks);
+//        telemetry.addData("desired heading: ", desiredTurretHeading);
+       //telemetry.addData("UN-ADJUSTED FOR ROBOT HEADING desired heading: ", Math.toDegrees(Math.atan2(desiredCellY - robotY, desiredCellX - robotX)));
+       //telemetry.addData("turret error: ", error);
+        //telemetry.addData("robot x: ", robotX);
+        //telemetry.addData("robot y: ", robotY);
+        //telemetry.addData("robot heading: ", robotHeading);
 
 
         final double KP = 0.005;
