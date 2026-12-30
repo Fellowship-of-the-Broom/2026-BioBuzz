@@ -185,15 +185,33 @@ public class Robot implements Runnable{
         //Drive to launch spot
         Actions.runBlocking(
                 mecanumDrive.actionBuilder(beginPose)
+                        // lunch at first  cell
                         .splineToConstantHeading(new Vector2d(20.0, -60.0), 0)
+                        .waitSeconds(5)
+                        //go to start position, turned 90
+                        .splineToLinearHeading(new Pose2d((0 + 17.75 / 2), (-22.75 - 17.75 / 2), Math.toRadians(90)), 180)
+                        .waitSeconds(1)
+                        // go and collect pollen
+                        .splineToConstantHeading(new Vector2d((0 + 17.75 / 2), (-9.5)), 90)
+                        .waitSeconds(1)
+                        // go back to start position
+                        .splineToLinearHeading(new Pose2d((0 + 17.75 / 2), (-22.75 - 17.75 / 2), Math.toRadians(90)), -90)
+                        .waitSeconds(1)
+                        // move up a little
+                        .splineToLinearHeading(new Pose2d(48, -24, Math.toRadians(90)), 0)
+                        .waitSeconds(1)
+                        // go up
+                        .splineToLinearHeading(new Pose2d(120, -24, Math.toRadians(180)), 0)
+                        .waitSeconds(1)
+                        // go to launch at second cell
+                        .splineToLinearHeading(new Pose2d(120, -60, Math.toRadians(180)), -90)
                         .build());
 
-        autoSleep(5000);
-        Actions.runBlocking(
-                mecanumDrive.actionBuilder( new Pose2d(20, -60, 0))
-                        .splineToLinearHeading( new Pose2d((0 + 17.75 / 2), (-22.75 - 17.75 / 2), Math.toRadians(90)), 0)
-                        .build());
-        autoSleep(60000);
+//        Actions.runBlocking(
+//                mecanumDrive.actionBuilder( new Pose2d(20, -60, 0))
+//                        .splineToLinearHeading( new Pose2d((0 + 17.75 / 2), (-22.75 - 17.75 / 2), Math.toRadians(90)), 0)
+//                        .build());
+    autoSleep(60000);
     }
 
     @Override

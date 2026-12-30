@@ -16,7 +16,7 @@ public class AutoPosA extends LinearOpMode
 
     @Override public void runOpMode() {
         Robot robot = new Robot(this, true,
-                new Pose2d((0 + 15 / 2), (-22.75 - 17.75 / 2), 0), false);
+                new Pose2d((0 + 15.0 / 2), (-22.75 - 17.75 / 2), 0), false);
 //        Robot robot = new Robot(this, true,
 //                new Pose2d(0,0, 0), false);
         robot.init(AllianceColor.BLUE_ALLIANCE);
