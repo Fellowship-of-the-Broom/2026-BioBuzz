@@ -25,11 +25,11 @@ public class TurretImpl implements Turret {
     private DcMotorEx turretEncoder;
 
     private double startingTicks;
-    private final double CELL1_X = 50;
-    private final double CELL1_Y = 50;
+    private final double CELL1_X = 60;
+    private final double CELL1_Y = 60;
 
-    private final double CELL2_X = 70;
-    private final double CELL2_Y = 50;
+    private final double CELL2_X = 84;
+    private final double CELL2_Y = 60;
 
     double desiredCellX = CELL1_X;
     double desiredCellY = CELL1_Y;

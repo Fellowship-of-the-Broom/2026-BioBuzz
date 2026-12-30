@@ -185,10 +185,15 @@ public class Robot implements Runnable{
         //Drive to launch spot
         Actions.runBlocking(
                 mecanumDrive.actionBuilder(beginPose)
-                        .splineTo(new Vector2d(8.875, -51.6), 0)
+                        .splineToConstantHeading(new Vector2d(20.0, -60.0), 0)
                         .build());
 
-        autoSleep(360000);
+        autoSleep(5000);
+        Actions.runBlocking(
+                mecanumDrive.actionBuilder( new Pose2d(20, -60, 0))
+                        .splineToLinearHeading( new Pose2d((0 + 17.75 / 2), (-22.75 - 17.75 / 2), Math.toRadians(90)), 0)
+                        .build());
+        autoSleep(60000);
     }
 
     @Override
